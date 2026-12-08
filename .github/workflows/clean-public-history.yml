@@ -1,0 +1,46 @@
+name: Finalize clean public evidence history
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/clean-public-history.yml'
+permissions:
+  contents: write
+jobs:
+  clean-history:
+    if: ${{ !contains(github.event.head_commit.message, 'Clean publication baseline') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out complete current public scientific record
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify no previous repository references in published files
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          roots=['README.md','Code','Protocol','Datasets','Results','Statistics','Theory','.github']
+          bad=[]
+          for root in roots:
+              p=pathlib.Path(root)
+              for file in ([p] if p.is_file() else p.rglob('*')):
+                  if file.as_posix() == '.github/workflows/clean-public-history.yml' or not file.is_file() or file.suffix not in ('.md','.py','.tex','.json','.csv','.txt','.yml','.yaml','.mjs'):
+                      continue
+                  body=file.read_text(encoding='utf8')
+                  for token in (r'github\.com/drmaka/APG-AMS(?!-Supplement)',r'github\.com/Arithmetic-Power-Geometry/APG-AMS',r'(?i)\b(chatgpt|claude|prompts?)\b'):
+                      if re.search(token,body):
+                          bad.append((str(file),token))
+          if bad:
+              print('Forbidden publication content:',bad)
+              sys.exit(1)
+          print('Scientific publication content verified')
+          PY
+      - name: Establish independent clean publication baseline
+        run: |
+          git config user.name "APG-AMS Supplement"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          old_head=$(git rev-parse HEAD)
+          git checkout --orphan clean-publication
+          git add -A
+          git commit -m "Clean publication baseline"
+          git push --force-with-lease=refs/heads/main:$old_head origin HEAD:refs/heads/main

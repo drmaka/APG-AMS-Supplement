@@ -1,0 +1,19 @@
+{
+  "state": "blocked_dns",
+  "attempted": [
+    "letter",
+    "pendigits",
+    "har",
+    "mice"
+  ],
+  "acquired": [],
+  "actual_hashes": null,
+  "actual_splits": null,
+  "test_labels_accessed": false,
+  "expected_test_counts": {
+    "letter": 4000,
+    "pendigits": 3498,
+    "har": 2947
+  },
+  "prior_exposure": "unverified"
+}

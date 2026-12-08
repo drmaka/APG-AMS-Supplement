@@ -1,0 +1,1 @@
+{"dataset": "har", "queries": 2947, "baseline_counts": [2582, 2625, 2589, 2595], "variants": ["baseline", "k3", "k11", "grid3", "absolute", "unsquared"], "rows": 1344, "exploratory": true, "archive_hashes": ["c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031", "f0e4be94706956d86f4e96e10627f0bbf29ac60c1ae7bc3fcabf23bbe3d2d415"]}

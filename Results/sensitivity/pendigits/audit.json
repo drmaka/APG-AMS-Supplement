@@ -1,0 +1,1 @@
+{"dataset": "pendigits", "queries": 3498, "baseline_counts": [3399, 3402, 3399, 3398], "variants": ["baseline", "k3", "k11", "grid3", "absolute", "unsquared"], "rows": 1344, "exploratory": true, "archive_hashes": ["1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64", "c87960a15faccfe105cdd318df2463bfc63a2b5d373f2e17a7672bec3cffcf4a"]}

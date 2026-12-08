@@ -1,0 +1,7 @@
+run,dataset,L2_accuracy_pct,FullP_accuracy_pct,high_entropy_accuracy_pct,low_entropy_accuracy_pct,low_confidence_accuracy_pct,random_accuracy_pct,source_status
+P18,ISOLET,81.60,84.40,81.60,82.00,84.80,81.60,inherited_exploratory_R2_table5
+P18,FashionMNIST,70.63,72.50,70.63,72.50,71.88,69.38,inherited_exploratory_R2_table5
+P19,ISOLET,88.40,88.80,88.00,88.00,88.40,88.00,inherited_exploratory_R2_table5
+P19,FashionMNIST,75.63,78.13,76.25,75.63,78.13,76.25,inherited_exploratory_R2_table5
+P20,ISOLET,82.40,85.20,82.40,84.00,84.40,82.40,inherited_exploratory_R2_table5_not_rerun
+P20,FashionMNIST,70.00,71.25,70.00,71.25,71.25,71.25,inherited_exploratory_R2_table5_not_rerun

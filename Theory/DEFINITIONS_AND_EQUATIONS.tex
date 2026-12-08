@@ -1,0 +1,11 @@
+\section{Budgeted metric search}
+Let $g_i\in\{0,1\}$, $\sum_i g_i=B$, and $\alpha=B/N$. With reuse of Euclidean distances, $C=N+4B$ and reduction relative to FullP is $0.8(1-\alpha)$. For fixed training data and deterministic predictions $f_2,f_F$, define $\Delta_i=\mathbf1\{f_F(q_i)=y_i\}-\mathbf1\{f_2(q_i)=y_i\}$. Accuracy equals $A_2+N^{-1}\sum_i g_i\Delta_i$. Maximize expected gain subject to budget; true $\Delta_i$ is unavailable at inference. Latency is separately measured.
+\section{Sensitivity}
+For nonzero $z=|q-x|$, $p>0$, let $S=\sum_j z_j^p$, $w_j=z_j^p/S$ and $H=-\sum_{w_j>0}w_j\log w_j$. Then
+\[
+(\log\|z\|_p)'=-p^{-2}\log S+p^{-1}S'/S=-H/p^2.
+\]
+The normalized ratio $R_p=\sum_j w_j(2)^{p/2}$ has $R'_2=-H(w(2))/2$. For nonzero differences $a,b$, $M=\log(\|a\|_p/\|b\|_p)$ satisfies $M'=(H_b-H_a)/p^2$. Thus $|M(p)-M(2)|\le\log d\,|1/p-1/2|$. A strict Euclidean boundary gap $r_{k+1}>\sqrt d\,r_k$ preserves top-$k$ membership for $1\le p\le4$. This follows from norm inequalities, or integration of the margin bound for positive distances. Zero distances stay zero; if $r_k=0<r_{k+1}$ membership is stable. Equal boundary distances require explicit tie handling; no certificate claimed. Membership, not internal order, is guaranteed. Majority vote and purity are unchanged under fixed class tie rules.
+\section{Counterexample and costs}
+For fixed $q=(0,1)$, choose candidates $q+(1,1)$ and $q+(1.5,0)$. Query entropy is near zero after min--max transformation, yet their order reverses between $p=1$ and $p=2$. For $k=7$, add six distinct candidates closer under every grid exponent; assign three labels of each class, and opposing labels to the two boundary candidates. Majority prediction changes across exponents, although this alone does not guarantee FullP changes prediction (purity ties can prefer Euclidean).
+Query entropy costs $O(d)$; all-pair difference entropy costs $O(nd)$ plus logarithms; a shortlist of $m$ candidates costs $O(md)$ after the Euclidean scan, but cannot certify unseen candidates without bounds. Full search costs $O(5nd)$ for distance arithmetic, excluding selection and overhead. Exact partial-sum abandonment is orthogonal and uses strict rejection to preserve ties in exact arithmetic.

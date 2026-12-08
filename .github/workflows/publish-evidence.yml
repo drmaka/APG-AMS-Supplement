@@ -1,0 +1,45 @@
+name: Verify published supplementary file integrity
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-evidence.yml'
+      - 'Code/**'
+      - 'Protocol/**'
+      - 'Datasets/**'
+      - 'Results/**'
+      - 'Statistics/**'
+      - 'Theory/**'
+      - 'APG_AMS_Complete_Research_Evidence.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out published scientific record
+        uses: actions/checkout@v4
+      - name: Write file integrity manifest
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path.cwd()
+          names=('Code','Protocol','Datasets','Results','Statistics','Theory')
+          files=sorted(p for n in names for p in (root/n).rglob('*') if p.is_file())
+          archive=root/'APG_AMS_Complete_Research_Evidence.zip'
+          if archive.is_file(): files.append(archive)
+          with (root/'MANIFEST_SHA256.txt').open('w',encoding='utf-8') as out:
+              for file in files:
+                  out.write(hashlib.sha256(file.read_bytes()).hexdigest()+'  '+file.relative_to(root).as_posix()+'\n')
+          print('Verified scientific files:',len(files))
+          PY
+      - name: Preserve integrity record
+        run: |
+          git config user.name "APG-AMS Evidence"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MANIFEST_SHA256.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Record scientific file SHA-256 checksums [skip ci]"
+            git push
+          fi
