@@ -31,7 +31,8 @@ The corresponding distribution file is `APG_AMS_Publication_Supplement_Complete.
 
 ```bash
 unzip -t APG_AMS_Publication_Supplement_Complete.zip
-cd Supplement
+unzip -q APG_AMS_Publication_Supplement_Complete.zip -d extracted
+cd extracted/Supplement
 sha256sum -c SHA256SUMS.txt
 ```
 
