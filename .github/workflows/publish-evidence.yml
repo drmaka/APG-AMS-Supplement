@@ -9,7 +9,7 @@ on:
       - 'Results/**'
       - 'Statistics/**'
       - 'Theory/**'
-      - 'APG_AMS_Complete_Research_Evidence.zip'
+      - 'APG_AMS_Publication_Supplement_Complete.zip'
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
           root=Path.cwd()
           names=('Code','Protocol','Datasets','Results','Statistics','Theory')
           files=sorted(p for n in names for p in (root/n).rglob('*') if p.is_file())
-          archive=root/'APG_AMS_Complete_Research_Evidence.zip'
+          archive=root/'APG_AMS_Publication_Supplement_Complete.zip'
           if archive.is_file(): files.append(archive)
           with (root/'MANIFEST_SHA256.txt').open('w',encoding='utf-8') as out:
               for file in files:
