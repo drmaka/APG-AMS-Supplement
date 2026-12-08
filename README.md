@@ -25,6 +25,18 @@ This repository provides experimental source code, verified dataset partition in
 
 Supplementary files are versioned in Git. Published numerical findings are specific to the described study conditions. The source datasets themselves are obtained from their official publishers.
 
+## Complete supplementary evidence distribution
+
+The corresponding distribution file is `APG_AMS_Publication_Supplement_Complete.zip`. The archive preserves the original twelve-dataset benchmark programs and recorded outputs alongside the independent HAR/Pendigits predictions, frozen partitions, sensitivity checkpoints and matched-budget timing records. Its `Supplement/SHA256SUMS.txt` lists the SHA-256 digest of every included scientific file. Once extracted, validate the archive from its parent directory with:
+
+```bash
+unzip -t APG_AMS_Publication_Supplement_Complete.zip
+cd Supplement
+sha256sum -c SHA256SUMS.txt
+```
+
+The principal scripts and selected result tables are also provided as individually browsable repository files. Source datasets remain available from their official archives rather than being copied into the research distribution.
+
 ## Installation
 
 Use Python 3.12. Install the pinned scientific packages:
